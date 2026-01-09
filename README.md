@@ -4,12 +4,11 @@
 ![Node](https://img.shields.io/badge/node-%3E%3D%2018.0.0-green)
 ![MongoDB](https://img.shields.io/badge/mongodb-replica%20set-green)
 
-
 **WalletX** is a high-performance, transaction-safe backend service designed for digital wallet management. It leverages **MongoDB Multi-Document Transactions** to guarantee atomicity and employs **Redis** for sub-millisecond idempotency checks, ensuring zero double-spending or duplicate processing under high concurrency.
 
 ---
 
-## 🏗 System Architecture
+## System Architecture
 
 The system is built on a **Model-View-Controller (MVC)** architecture, emphasizing separation of concerns and scalability.
 
@@ -39,11 +38,11 @@ graph TD
 -   **Idempotency (The "Exact-Once" Guarantee)**: 
     -   Level 1: **Redis Cache** (TTL 24h) for fast short-circuiting of repeated requests.
     -   Level 2: **MongoDB Unique Constraint** on `transactionId` as the hard reliable safety net.
--   **Security**: Stateless authentication via JWT (JSON Web Tokens) with secure HTTP-only cookies.
+-   **Security**: JWT-based authentication with HTTP-only cookies to mitigate XSS attacks.
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Component | Technology | Purpose |
 | :--- | :--- | :--- |
@@ -55,11 +54,11 @@ graph TD
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 -   **Node.js**: v18+
--   **MongoDB**: Must be running as a **Replica Set** (Required for Transactions).
+-   **MongoDB**: Must be running as a **Replica Set** (required for multi-document transactions). For local development, a single-node replica set is sufficient.
 -   **Redis**: Standard instance.
 
 ### Installation
@@ -76,14 +75,12 @@ graph TD
     ```
 
 3.  **Environment Configuration**
-    Create a `.env` file in the project root:
-    ```env
-    PORT=3000
-    MONGO_URI=mongodb://localhost:27017/walletx?replicaSet=rs0
-    REDIS_URL=redis://localhost:6379
-    JWT_SECRET=your_super_secure_secret_key
-    JWT_EXPIRE=30d
+
+    Copy the example environment file and update values as needed:
+    ```bash
+    cp .env.example .env
     ```
+    .env files are intentionally excluded from version control.
 
 4.  **Run the Application**
     ```bash
@@ -96,7 +93,7 @@ graph TD
 
 ---
 
-## 🔌 API Documentation
+## API Documentation
 
 ### Authentication (`/auth`)
 | Method | Endpoint | Description | Auth Required |
@@ -127,7 +124,7 @@ All wallet operations require a unique `transactionId` in the body for idempoten
 
 ---
 
-## 🧪 Verification & Testing
+## Verification (Integration-Level)
 
 We have included a comprehensive verification script to simulate a real-world usage flow.
 
@@ -145,7 +142,7 @@ node scripts/verify_project.js
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```bash
 walletx/
@@ -162,7 +159,3 @@ walletx/
 ├── package.json
 └── README.md
 ```
-
----
-
-
